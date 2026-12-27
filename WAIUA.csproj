@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>WAIUA</AssemblyName>
+    <GenerateAssemblyInfo>False</GenerateAssemblyInfo>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>True</UseWPF>
+    <UseWindowsForms>True</UseWindowsForms>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <PlatformTarget>x64</PlatformTarget>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <LangVersion>11.0</LangVersion>
+    <AllowUnsafeBlocks>True</AllowUnsafeBlocks>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+    <RootNamespace />
+    <EnableDefaultApplicationDefinition>False</EnableDefaultApplicationDefinition>
+  </PropertyGroup>
+  <ItemGroup>
+    <ApplicationDefinition Include="app.xaml" />
+    <SplashScreen Include="assets\splash.png" />
+    <Resource Include="assets\0.png" />
+    <Resource Include="assets\empty.png" />
+    <Resource Include="assets\logo.ico" />
+    <Resource Include="assets\logo.png" />
+    <Resource Include="assets\nunito-regular.ttf" />
+    <Resource Include="assets\phantom.png" />
+    <Resource Include="assets\soneliem.png" />
+    <Resource Include="assets\vandal.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="AutoUpdater.NET"><HintPath>libs\AutoUpdater.NET.dll</HintPath></Reference>
+    <Reference Include="FontAwesome6.Core"><HintPath>libs\FontAwesome6.Core.dll</HintPath></Reference>
+    <Reference Include="FontAwesome6.Fonts.Net"><HintPath>libs\FontAwesome6.Fonts.Net.dll</HintPath></Reference>
+    <Reference Include="FontAwesome6.Shared.Net"><HintPath>libs\FontAwesome6.Shared.Net.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection"><HintPath>libs\Microsoft.Extensions.DependencyInjection.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Extensions.DependencyInjection.Abstractions"><HintPath>libs\Microsoft.Extensions.DependencyInjection.Abstractions.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Toolkit.Mvvm"><HintPath>libs\Microsoft.Toolkit.Mvvm.dll</HintPath></Reference>
+    <Reference Include="Microsoft.Xaml.Behaviors"><HintPath>libs\Microsoft.Xaml.Behaviors.dll</HintPath></Reference>
+    <Reference Include="RestoreWindowPlace"><HintPath>libs\RestoreWindowPlace.dll</HintPath></Reference>
+    <Reference Include="RestSharp"><HintPath>libs\RestSharp.dll</HintPath></Reference>
+    <Reference Include="Serilog"><HintPath>libs\Serilog.dll</HintPath></Reference>
+    <Reference Include="Serilog.Sinks.Async"><HintPath>libs\Serilog.Sinks.Async.dll</HintPath></Reference>
+    <Reference Include="Serilog.Sinks.File"><HintPath>libs\Serilog.Sinks.File.dll</HintPath></Reference>
+  </ItemGroup>
+</Project>

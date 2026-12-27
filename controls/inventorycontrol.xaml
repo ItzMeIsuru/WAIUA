@@ -1,0 +1,97 @@
+<UserControl x:Class="WAIUA.Controls.InventoryControl" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:d="http://schemas.microsoft.com/expression/blend/2008" xmlns:controls="clr-namespace:WAIUA.Controls" xmlns:fa6="http://schemas.fontawesome.com/icons/fonts" x:Name="Self" HorizontalAlignment="Stretch" Background="#00FFFFFF">
+  <UserControl.Resources>
+    <Style TargetType="{x:Type controls:InventoryEntryControl}">
+      <Setter Property="Cursor" Value="Hand" />
+      <EventSetter Event="MouseLeftButtonUp" Handler="Entry_MouseLeftButtonUp" />
+      <Style.Triggers>
+        <Trigger Property="Image" Value="{x:Null}">
+          <Setter Property="Cursor" Value="Arrow" />
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+  </UserControl.Resources>
+  <Grid>
+    <Border Background="#252A40" CornerRadius="20" Margin="10" Padding="10">
+      <UIElement.Effect>
+        <DropShadowEffect BlurRadius="5" ShadowDepth="3" />
+      </UIElement.Effect>
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition />
+          <ColumnDefinition />
+          <ColumnDefinition />
+          <ColumnDefinition />
+          <ColumnDefinition />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+          <RowDefinition />
+          <RowDefinition />
+          <RowDefinition />
+          <RowDefinition />
+          <RowDefinition />
+          <RowDefinition />
+          <RowDefinition />
+        </Grid.RowDefinitions>
+        <TextBlock Grid.Column="1" Grid.ColumnSpan="4" Grid.Row="0" FontSize="30" FontWeight="Bold" Foreground="#FFFFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="10" Text="{Binding Username, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Row="0" Grid.RowSpan="3" Image="{Binding SkinDataObject.LargeCardImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.CardName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Row="3" Image="{Binding SkinDataObject.Spray1Image, ElementName=Self}" TooltipName="{Binding SkinDataObject.Spray1Name, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Row="4" Image="{Binding SkinDataObject.Spray2Image, ElementName=Self}" TooltipName="{Binding SkinDataObject.Spray2Name, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Row="5" Image="{Binding SkinDataObject.Spray3Image, ElementName=Self}" TooltipName="{Binding SkinDataObject.Spray3Name, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Row="6" Image="{Binding SkinDataObject.Spray4Image, ElementName=Self}" TooltipName="{Binding SkinDataObject.Spray4Name, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="1" Grid.Row="1" Image="{Binding SkinDataObject.ClassicImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.ClassicName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="1" Grid.Row="2" Image="{Binding SkinDataObject.ShortyImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.ShortyName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="1" Grid.Row="3" Image="{Binding SkinDataObject.FrenzyImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.FrenzyName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="1" Grid.Row="4" Image="{Binding SkinDataObject.GhostImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.GhostName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="1" Grid.Row="5" Image="{Binding SkinDataObject.BanditImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.BanditName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="1" Grid.Row="6" Image="{Binding SkinDataObject.SheriffImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.SheriffName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="2" Grid.Row="1" Image="{Binding SkinDataObject.StingerImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.StingerName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="2" Grid.Row="2" Image="{Binding SkinDataObject.SpectreImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.SpectreName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="2" Grid.Row="3" Image="{Binding SkinDataObject.BuckyImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.BuckyName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="2" Grid.Row="4" Image="{Binding SkinDataObject.JudgeImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.JudgeName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="3" Grid.Row="1" Image="{Binding SkinDataObject.BulldogImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.BulldogName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="3" Grid.Row="2" Image="{Binding SkinDataObject.GuardianImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.GuardianName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="3" Grid.Row="3" Image="{Binding SkinDataObject.PhantomImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.PhantomName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="3" Grid.Row="4" Image="{Binding SkinDataObject.VandalImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.VandalName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="3" Grid.Row="5" Image="{Binding SkinDataObject.WardenImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.WardenName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="4" Grid.Row="1" Image="{Binding SkinDataObject.MarshalImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.MarshalName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="4" Grid.Row="2" Image="{Binding SkinDataObject.OutlawImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.OutlawName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="4" Grid.Row="3" Image="{Binding SkinDataObject.OperatorImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.OperatorName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="4" Grid.Row="4" Image="{Binding SkinDataObject.AresImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.AresName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="4" Grid.Row="5" Image="{Binding SkinDataObject.OdinImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.OdinName, ElementName=Self}" />
+        <controls:InventoryEntryControl Grid.Column="4" Grid.Row="6" Image="{Binding SkinDataObject.MeleeImage, ElementName=Self}" TooltipName="{Binding SkinDataObject.MeleeName, ElementName=Self}" />
+        <Button Grid.Row="6" Grid.Column="2" Grid.ColumnSpan="2" Cursor="Hand" Template="{StaticResource ButtonTemplate}" Margin="10" Padding="20" Click="CloseBtnClick">
+          <fa6:ImageAwesome PrimaryColor="#007EF9" Icon="Solid_Xmark" Margin="10" />
+        </Button>
+      </Grid>
+    </Border>
+
+    <Border x:Name="ZoomOverlay" Visibility="Collapsed" Opacity="0" Margin="10" CornerRadius="20" Background="#B80E1220" MouseLeftButtonUp="ZoomOverlay_MouseLeftButtonUp">
+      <Border x:Name="ZoomCard" Background="#181E34" BorderBrush="#007EF9" BorderThickness="1.5" CornerRadius="20" Padding="24" MaxWidth="760" MaxHeight="520" MinWidth="360" MinHeight="280" HorizontalAlignment="Center" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" MouseLeftButtonUp="ZoomCard_MouseLeftButtonUp">
+        <Border.RenderTransform>
+          <TransformGroup>
+            <ScaleTransform x:Name="ZoomScale" ScaleX="1" ScaleY="1" />
+            <TranslateTransform x:Name="ZoomTranslate" X="0" Y="0" />
+          </TransformGroup>
+        </Border.RenderTransform>
+        <UIElement.Effect>
+          <DropShadowEffect BlurRadius="24" ShadowDepth="6" Opacity="0.85" />
+        </UIElement.Effect>
+        <Grid>
+          <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+          </Grid.RowDefinitions>
+          <Button Grid.Row="0" Width="34" Height="34" HorizontalAlignment="Right" VerticalAlignment="Top" Panel.ZIndex="1" Cursor="Hand" Template="{StaticResource ButtonTemplate}" Click="ZoomCloseBtnClick">
+            <fa6:ImageAwesome PrimaryColor="#007EF9" Icon="Solid_Xmark" Margin="4" />
+          </Button>
+          <Image Grid.Row="0" Margin="10,16,10,10" MaxWidth="680" MaxHeight="390" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding ZoomedImage, ElementName=Self}">
+            <UIElement.Effect>
+              <DropShadowEffect BlurRadius="10" ShadowDepth="4" />
+            </UIElement.Effect>
+          </Image>
+          <TextBlock Grid.Row="1" Margin="8,8,8,0" FontFamily="{StaticResource Nunito}" FontSize="20" FontWeight="Bold" Foreground="#FFFFFFFF" HorizontalAlignment="Center" TextAlignment="Center" TextWrapping="Wrap" Text="{Binding ZoomedTitle, ElementName=Self}" />
+        </Grid>
+      </Border>
+    </Border>
+  </Grid>
+</UserControl>

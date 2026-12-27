@@ -1,0 +1,19 @@
+# Build outputs & backups
+bin/
+obj/
+publish/
+backup/
+
+# Visual Studio / IDE files
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs & caches
+*.log
+*.tmp
+ValAPI/
+logs/
+placement.config
