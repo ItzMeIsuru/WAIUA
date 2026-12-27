@@ -221,6 +221,7 @@ public class SkinData : INotifyPropertyChanged
 	private string _outlawName;
 	private Uri _wardenImage;
 	private string _wardenName;
+	private System.Windows.Visibility _loadoutUnavailableVisibility = System.Windows.Visibility.Collapsed;
 
 	public Uri Spray4Image { get => _spray4Image; set => SetProperty(ref _spray4Image, value); }
 	public string Spray4Name { get => _spray4Name; set => SetProperty(ref _spray4Name, value); }
@@ -230,6 +231,7 @@ public class SkinData : INotifyPropertyChanged
 	public string OutlawName { get => _outlawName; set => SetProperty(ref _outlawName, value); }
 	public Uri WardenImage { get => _wardenImage; set => SetProperty(ref _wardenImage, value); }
 	public string WardenName { get => _wardenName; set => SetProperty(ref _wardenName, value); }
+	public System.Windows.Visibility LoadoutUnavailableVisibility { get => _loadoutUnavailableVisibility; set => SetProperty(ref _loadoutUnavailableVisibility, value); }
 
 	[GeneratedCode("Microsoft.Toolkit.Mvvm.SourceGenerators.ObservablePropertyGenerator", "7.1.0.0")]
 	[DebuggerNonUserCode]

@@ -285,7 +285,12 @@ public class MatchViewModel : ObservableObject
 				new List<Player>();
 				Overlay.Content = "Getting Player Details";
 				List<Player> list = await newLiveMatch.LiveMatchOutputAsync(UpdatePercentage).ConfigureAwait(continueOnCapturedContext: false);
-				if (newLiveMatch.Status != "PREGAME")
+				if (newLiveMatch.Status == "PREGAME")
+				{
+					_resettime = 15;
+					CountdownTime = 15;
+				}
+				else
 				{
 					_resettime = 120;
 					CountdownTime = 120;

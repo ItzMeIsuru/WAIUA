@@ -133,6 +133,7 @@ public class LiveMatch
 		PresencesResponse presencesResponse = new PresencesResponse();
 		if (Stage == "pre")
 		{
+			Status = "PREGAME";
 			PreMatchResponse matchIdInfo = await GetPreMatchDetailsAsync().ConfigureAwait(continueOnCapturedContext: false);
 			updateProgress(10);
 			if (matchIdInfo != null)
@@ -688,8 +689,11 @@ public class LiveMatch
 		ValNameImage odin = ResolveWeapon("63e6c2b6-4a8e-869c-3d4c-e38355226584");
 		ValNameImage melee = ResolveWeapon("2f59173c-4bed-b6c3-2191-dea9b58be9c7");
 
+		bool hasAnyLoadout = (chromas != null && chromas.Count > 0) || (skinIds != null && skinIds.Count > 0) || resolvedExpressions.Count > 0;
+
 		return new SkinData
 		{
+			LoadoutUnavailableVisibility = hasAnyLoadout ? Visibility.Collapsed : Visibility.Visible,
 			CardImage = card?.Image,
 			LargeCardImage = card?.FullImage,
 			CardName = card?.Name ?? "",

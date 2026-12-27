@@ -74,7 +74,7 @@
           <DropShadowEffect BlurRadius="5" ShadowDepth="3" />
         </UIElement.Effect>
       </Border>
-      <Border Background="#4c5b6e" CornerRadius="10" Padding="7" Width="Auto" MinWidth="36" Grid.Row="2" HorizontalAlignment="Left" Cursor="Hand" RenderTransformOrigin="0.5,0.5" Grid.Column="1" MouseLeftButtonUp="ButtonUpHandler">
+      <Border Background="#4c5b6e" CornerRadius="10" Padding="6,4" Width="Auto" MinWidth="44" Grid.Row="2" HorizontalAlignment="Left" Cursor="Hand" RenderTransformOrigin="0.5,0.5" Grid.Column="1" MouseLeftButtonUp="ButtonUpHandler">
         <UIElement.RenderTransform>
           <ScaleTransform ScaleX="1" ScaleY="1" />
         </UIElement.RenderTransform>
@@ -89,38 +89,40 @@
         <UIElement.Effect>
           <DropShadowEffect BlurRadius="5" ShadowDepth="3" />
         </UIElement.Effect>
-        <Grid>
-          <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="Auto" />
-            <ColumnDefinition Width="Auto" />
-          </Grid.ColumnDefinitions>
-          <Image Grid.Column="0" Margin="0,0,20,0" RenderOptions.BitmapScalingMode="HighQuality" ToolTipService.InitialShowDelay="0" Source="{Binding PlayerCell.SkinData.VandalImage, ElementName=Self}" ToolTip="{Binding PlayerCell.SkinData.VandalName, ElementName=Self}">
-            <UIElement.Effect>
-              <DropShadowEffect BlurRadius="5" ShadowDepth="3" />
-            </UIElement.Effect>
-          </Image>
-          <Image Grid.Column="1" RenderOptions.BitmapScalingMode="HighQuality" ToolTipService.InitialShowDelay="0" Source="{Binding PlayerCell.SkinData.PhantomImage, ElementName=Self}" ToolTip="{Binding PlayerCell.SkinData.PhantomName, ElementName=Self}">
-            <UIElement.Effect>
-              <DropShadowEffect BlurRadius="5" ShadowDepth="3" />
-            </UIElement.Effect>
-          </Image>
-          <TextBlock Grid.ColumnSpan="2" FontFamily="{StaticResource Nunito}" FontSize="11" FontWeight="SemiBold" Foreground="#CBD5E1" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Loadout">
-            <TextBlock.Style>
-              <Style TargetType="{x:Type TextBlock}">
-                <Setter Property="Visibility" Value="Collapsed" />
-                <Style.Triggers>
-                  <MultiDataTrigger>
-                    <MultiDataTrigger.Conditions>
-                      <Condition Binding="{Binding PlayerCell.SkinData.VandalImage, ElementName=Self, FallbackValue={x:Null}}" Value="{x:Null}" />
-                      <Condition Binding="{Binding PlayerCell.SkinData.PhantomImage, ElementName=Self, FallbackValue={x:Null}}" Value="{x:Null}" />
-                    </MultiDataTrigger.Conditions>
-                    <Setter Property="Visibility" Value="Visible" />
-                  </MultiDataTrigger>
-                </Style.Triggers>
-              </Style>
-            </TextBlock.Style>
-          </TextBlock>
-        </Grid>
+        <Viewbox StretchDirection="DownOnly" HorizontalAlignment="Left">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto" />
+              <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Image Grid.Column="0" MaxHeight="26" MaxWidth="92" Margin="0,0,12,0" RenderOptions.BitmapScalingMode="HighQuality" ToolTipService.InitialShowDelay="0" Source="{Binding PlayerCell.SkinData.VandalImage, ElementName=Self}" ToolTip="{Binding PlayerCell.SkinData.VandalName, ElementName=Self}">
+              <UIElement.Effect>
+                <DropShadowEffect BlurRadius="5" ShadowDepth="3" />
+              </UIElement.Effect>
+            </Image>
+            <Image Grid.Column="1" MaxHeight="26" MaxWidth="92" RenderOptions.BitmapScalingMode="HighQuality" ToolTipService.InitialShowDelay="0" Source="{Binding PlayerCell.SkinData.PhantomImage, ElementName=Self}" ToolTip="{Binding PlayerCell.SkinData.PhantomName, ElementName=Self}">
+              <UIElement.Effect>
+                <DropShadowEffect BlurRadius="5" ShadowDepth="3" />
+              </UIElement.Effect>
+            </Image>
+            <TextBlock Grid.ColumnSpan="2" FontFamily="{StaticResource Nunito}" FontSize="11" FontWeight="SemiBold" Foreground="#CBD5E1" HorizontalAlignment="Center" VerticalAlignment="Center" Text="Card">
+              <TextBlock.Style>
+                <Style TargetType="{x:Type TextBlock}">
+                  <Setter Property="Visibility" Value="Collapsed" />
+                  <Style.Triggers>
+                    <MultiDataTrigger>
+                      <MultiDataTrigger.Conditions>
+                        <Condition Binding="{Binding PlayerCell.SkinData.VandalImage, ElementName=Self, FallbackValue={x:Null}}" Value="{x:Null}" />
+                        <Condition Binding="{Binding PlayerCell.SkinData.PhantomImage, ElementName=Self, FallbackValue={x:Null}}" Value="{x:Null}" />
+                      </MultiDataTrigger.Conditions>
+                      <Setter Property="Visibility" Value="Visible" />
+                    </MultiDataTrigger>
+                  </Style.Triggers>
+                </Style>
+              </TextBlock.Style>
+            </TextBlock>
+          </Grid>
+        </Viewbox>
       </Border>
       <UniformGrid Grid.Row="2" Grid.Column="2" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" Columns="3" Rows="1">
         <Image ToolTipService.InitialShowDelay="0" RenderOptions.BitmapScalingMode="HighQuality" Source="{Binding PlayerCell.RankData.PreviouspreviouspreviousrankImage, ElementName=Self}" ToolTip="{Binding PlayerCell.RankData.PreviouspreviouspreviousrankName, ElementName=Self}">
@@ -139,11 +141,11 @@
           </UIElement.Effect>
         </Image>
       </UniformGrid>
-      <Border Grid.Row="1" Grid.Column="2" HorizontalAlignment="Center" VerticalAlignment="Center" Background="#181E34" CornerRadius="8" Padding="8,2" Margin="0,2" Visibility="{Binding PlayerCell.MatchHistoryData.HasKda, ElementName=Self}" ToolTip="{Binding PlayerCell.MatchHistoryData.KdaTooltip, ElementName=Self}" ToolTipService.InitialShowDelay="0">
+      <Border Grid.Row="1" Grid.Column="2" MaxWidth="110" HorizontalAlignment="Center" VerticalAlignment="Center" Background="#181E34" CornerRadius="8" Padding="6,2" Margin="2,2" Visibility="{Binding PlayerCell.MatchHistoryData.HasKda, ElementName=Self}" ToolTip="{Binding PlayerCell.MatchHistoryData.KdaTooltip, ElementName=Self}" ToolTipService.InitialShowDelay="0">
         <Viewbox StretchDirection="DownOnly">
-          <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-            <TextBlock FontFamily="{StaticResource Nunito}" FontWeight="Bold" FontSize="12" Margin="0,0,5,0" Foreground="{Binding PlayerCell.MatchHistoryData.KdaColour, ElementName=Self}" Text="{Binding PlayerCell.MatchHistoryData.KdaText, ElementName=Self}" />
-            <TextBlock FontFamily="{StaticResource Nunito}" FontWeight="Normal" FontSize="11" Foreground="#9f97b0" VerticalAlignment="Center" Text="{Binding PlayerCell.MatchHistoryData.KdaDetailText, ElementName=Self}" />
+          <StackPanel Orientation="Vertical" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <TextBlock FontFamily="{StaticResource Nunito}" FontWeight="Bold" FontSize="11" HorizontalAlignment="Center" Foreground="{Binding PlayerCell.MatchHistoryData.KdaColour, ElementName=Self}" Text="{Binding PlayerCell.MatchHistoryData.KdaText, ElementName=Self}" />
+            <TextBlock FontFamily="{StaticResource Nunito}" FontWeight="Normal" FontSize="9.5" HorizontalAlignment="Center" Foreground="#9f97b0" Text="{Binding PlayerCell.MatchHistoryData.KdaDetailText, ElementName=Self}" />
           </StackPanel>
         </Viewbox>
       </Border>
