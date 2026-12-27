@@ -5,6 +5,9 @@ namespace WAIUA.Objects;
 
 public class LoadoutElement
 {
+	[JsonPropertyName("Subject")]
+	public Guid Subject { get; set; }
+
 	[JsonPropertyName("CharacterID")]
 	public Guid CharacterId { get; set; }
 

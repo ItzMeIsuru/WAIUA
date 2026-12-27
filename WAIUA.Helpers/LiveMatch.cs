@@ -138,9 +138,11 @@ public class LiveMatch
 			updateProgress(10);
 			if (matchIdInfo != null)
 			{
+				PreMatchLoadoutsResponse preLoadouts = null;
 				Task task = Task.Run(async () => seasonData = await GetSeasonsAsync().ConfigureAwait(continueOnCapturedContext: false));
 				Task task2 = Task.Run(async () => presencesResponse = await GetPresencesAsync().ConfigureAwait(continueOnCapturedContext: false));
-				await Task.WhenAll(task, task2).ConfigureAwait(continueOnCapturedContext: false);
+				Task taskPreLoadouts = Task.Run(async () => preLoadouts = await FetchPreMatchLoadoutsAsync().ConfigureAwait(continueOnCapturedContext: false));
+				await Task.WhenAll(task, task2, taskPreLoadouts).ConfigureAwait(continueOnCapturedContext: false);
 				sbyte index2 = 0;
 				RiotPrePlayer[] players = matchIdInfo.AllyTeam.Players;
 				foreach (RiotPrePlayer riotPlayer2 in players)
@@ -156,7 +158,7 @@ public class LiveMatch
 						{
 							Task<IdentityData> t5 = GetCardAsync(prePlayer.PlayerIdentity.PlayerCardId, playerIndex);
 							Task<RankData> t6 = GetPlayerHistoryAsync(prePlayer.Subject, seasonData);
-							Task<SkinData> tSkin = GetPreSkinInfoAsync(playerIndex, prePlayer.PlayerIdentity.PlayerCardId, prePlayer.Subject);
+							Task<SkinData> tSkin = ResolvePreSkinInfoAsync(preLoadouts, playerIndex, prePlayer.PlayerIdentity.PlayerCardId, prePlayer.Subject);
 							Task<PlayerUIData> t7 = GetPresenceInfoAsync(prePlayer.Subject, presencesResponse);
 							await Task.WhenAll(t5, t6, tSkin, t7).ConfigureAwait(continueOnCapturedContext: false);
 							player3.IdentityData = t5.Result;
@@ -185,23 +187,26 @@ public class LiveMatch
 		}
 		else
 		{
+			Status = "INGAME";
 			LiveMatchResponse matchIdInfo2 = await GetLiveMatchDetailsAsync().ConfigureAwait(continueOnCapturedContext: false);
 			updateProgress(10);
 			if (matchIdInfo2 != null)
 			{
+				MatchLoadoutsResponse matchLoadouts = null;
 				Task task3 = Task.Run(async () => seasonData = await GetSeasonsAsync().ConfigureAwait(continueOnCapturedContext: false));
 				Task task4 = Task.Run(async () => presencesResponse = await GetPresencesAsync().ConfigureAwait(continueOnCapturedContext: false));
-				await Task.WhenAll(task3, task4).ConfigureAwait(continueOnCapturedContext: false);
-				sbyte index = 0;
+				Task taskLoadouts = Task.Run(async () => matchLoadouts = await FetchMatchLoadoutsAsync().ConfigureAwait(continueOnCapturedContext: false));
+				await Task.WhenAll(task3, task4, taskLoadouts).ConfigureAwait(continueOnCapturedContext: false);
+				sbyte rawIndex = 0;
 				RiotLivePlayer[] players2 = matchIdInfo2.Players;
 				foreach (RiotLivePlayer riotPlayer in players2)
 				{
+					sbyte playerIndex = rawIndex;
+					rawIndex = (sbyte)(rawIndex + 1);
 					if (!riotPlayer.IsCoach)
 					{
-						sbyte playerIndex = index;
 						RiotLivePlayer livePlayer = riotPlayer;
 						playerTasks.Add(GetPlayerInfo());
-						index = (sbyte)(index + 1);
 						async Task<Player> GetPlayerInfo()
 						{
 							Player player = new Player();
@@ -209,7 +214,7 @@ public class LiveMatch
 							{
 								Task<IdentityData> t1 = GetAgentInfoAsync(livePlayer.CharacterId);
 								Task<RankData> t2 = GetPlayerHistoryAsync(livePlayer.Subject, seasonData);
-								Task<SkinData> t3 = GetMatchSkinInfoAsync(playerIndex, livePlayer.PlayerIdentity.PlayerCardId, livePlayer.CharacterId);
+								Task<SkinData> t3 = ResolveMatchSkinInfoAsync(matchLoadouts, playerIndex, livePlayer.PlayerIdentity.PlayerCardId, livePlayer.Subject);
 								Task<PlayerUIData> t4 = GetPresenceInfoAsync(livePlayer.Subject, presencesResponse);
 								await Task.WhenAll(t1, t2, t3, t4).ConfigureAwait(continueOnCapturedContext: false);
 								player.IdentityData = t1.Result;
@@ -402,56 +407,83 @@ public class LiveMatch
 		};
 	}
 
-	private static async Task<SkinData> GetMatchSkinInfoAsync(sbyte playerno, Guid cardid, Guid characterId)
+	private static async Task<MatchLoadoutsResponse> FetchMatchLoadoutsAsync()
 	{
-		RestResponse restResponse = await Login.DoCachedRequestAsync(Method.Get, $"https://glz-{Constants.Shard}-1.{Constants.Region}.a.pvp.net/core-game/v1/matches/{Matchid}/loadouts", addRiotAuth: true).ConfigureAwait(continueOnCapturedContext: false);
+		RestResponse restResponse = await Login.DoCachedRequestAsync(Method.Get, $"https://glz-{Constants.Shard}-1.{Constants.Region}.a.pvp.net/core-game/v1/matches/{Matchid}/loadouts", addRiotAuth: true, bypassCache: true).ConfigureAwait(continueOnCapturedContext: false);
 		if (restResponse.IsSuccessful && !string.IsNullOrEmpty(restResponse.Content))
 		{
 			try
 			{
-				MatchLoadoutsResponse parsed = JsonSerializer.Deserialize<MatchLoadoutsResponse>(restResponse.Content);
-				if (parsed?.Loadouts != null && parsed.Loadouts.Length > 0)
-				{
-					LoadoutLoadout loadout = null;
-					if (characterId != Guid.Empty)
-					{
-						loadout = parsed.Loadouts.FirstOrDefault((LoadoutElement l) => l.CharacterId == characterId)?.Loadout;
-					}
-					if (loadout == null && playerno >= 0 && playerno < parsed.Loadouts.Length)
-					{
-						loadout = parsed.Loadouts[playerno]?.Loadout;
-					}
-					if (loadout != null)
-					{
-						return await GetSkinInfoAsync(loadout, cardid).ConfigureAwait(continueOnCapturedContext: false);
-					}
-				}
+				return JsonSerializer.Deserialize<MatchLoadoutsResponse>(restResponse.Content);
 			}
 			catch (Exception ex)
 			{
-				Constants.Log.Error("GetMatchSkinInfoAsync Parse Failed: {e}", ex);
+				Constants.Log.Error("FetchMatchLoadoutsAsync Parse Failed: {e}", ex);
 			}
 		}
-		Constants.Log.Error("GetMatchSkinInfoAsync Failed: {e}", restResponse.ErrorException);
-		return await BuildSkinDataAsync(cardid, null, null, null).ConfigureAwait(continueOnCapturedContext: false);
+		Constants.Log.Error("FetchMatchLoadoutsAsync Failed: {e}", restResponse.ErrorException);
+		return null;
 	}
 
-	private static async Task<SkinData> GetPreSkinInfoAsync(sbyte playerno, Guid cardid, Guid puuid)
+	private static async Task<PreMatchLoadoutsResponse> FetchPreMatchLoadoutsAsync()
 	{
 		RestResponse response = await Login.DoCachedRequestAsync(Method.Get, $"https://glz-{Constants.Shard}-1.{Constants.Region}.a.pvp.net/pregame/v1/matches/{Matchid}/loadouts", addRiotAuth: true, bypassCache: true).ConfigureAwait(continueOnCapturedContext: false);
 		if (response.IsSuccessful && !string.IsNullOrEmpty(response.Content))
 		{
 			try
 			{
-				PreMatchLoadoutsResponse parsed = JsonSerializer.Deserialize<PreMatchLoadoutsResponse>(response.Content);
-				if (parsed?.Loadouts != null && playerno >= 0 && playerno < parsed.Loadouts.Length && parsed.Loadouts[playerno] != null)
-				{
-					return await GetSkinInfoAsync(parsed.Loadouts[playerno], cardid).ConfigureAwait(continueOnCapturedContext: false);
-				}
+				return JsonSerializer.Deserialize<PreMatchLoadoutsResponse>(response.Content);
 			}
 			catch (Exception ex)
 			{
-				Constants.Log.Error("GetPreSkinInfoAsync Parse Failed: {e}", ex);
+				Constants.Log.Error("FetchPreMatchLoadoutsAsync Parse Failed: {e}", ex);
+			}
+		}
+		Constants.Log.Error("FetchPreMatchLoadoutsAsync Failed: {e}", response.ErrorException);
+		return null;
+	}
+
+	private static async Task<SkinData> ResolveMatchSkinInfoAsync(MatchLoadoutsResponse parsed, sbyte playerno, Guid cardid, Guid puuid)
+	{
+		if (parsed?.Loadouts != null && parsed.Loadouts.Length > 0)
+		{
+			LoadoutLoadout loadout = null;
+			if (puuid != Guid.Empty)
+			{
+				loadout = parsed.Loadouts.FirstOrDefault((LoadoutElement l) => l != null && l.Subject == puuid)?.Loadout;
+			}
+			if (loadout == null && !parsed.Loadouts.Any((LoadoutElement l) => l != null && l.Subject != Guid.Empty) && playerno >= 0 && playerno < parsed.Loadouts.Length)
+			{
+				loadout = parsed.Loadouts[playerno]?.Loadout;
+			}
+			if (loadout != null)
+			{
+				return await GetSkinInfoAsync(loadout, cardid).ConfigureAwait(continueOnCapturedContext: false);
+			}
+		}
+		if (puuid == Constants.Ppuuid)
+		{
+			return await GetPlayerLoadoutAsync(puuid, cardid).ConfigureAwait(continueOnCapturedContext: false);
+		}
+		return await BuildSkinDataAsync(cardid, null, null, null).ConfigureAwait(continueOnCapturedContext: false);
+	}
+
+	private static async Task<SkinData> ResolvePreSkinInfoAsync(PreMatchLoadoutsResponse parsed, sbyte playerno, Guid cardid, Guid puuid)
+	{
+		if (parsed?.Loadouts != null && parsed.Loadouts.Length > 0)
+		{
+			LoadoutLoadout loadout = null;
+			if (puuid != Guid.Empty)
+			{
+				loadout = parsed.Loadouts.FirstOrDefault((LoadoutLoadout l) => l != null && l.Subject == puuid);
+			}
+			if (loadout == null && !parsed.Loadouts.Any((LoadoutLoadout l) => l != null && l.Subject != Guid.Empty) && playerno >= 0 && playerno < parsed.Loadouts.Length)
+			{
+				loadout = parsed.Loadouts[playerno];
+			}
+			if (loadout != null)
+			{
+				return await GetSkinInfoAsync(loadout, cardid).ConfigureAwait(continueOnCapturedContext: false);
 			}
 		}
 		if (puuid == Constants.Ppuuid)
@@ -762,7 +794,7 @@ public class LiveMatch
 		{
 			if (puuid != Guid.Empty)
 			{
-				RestResponse restResponse = await Login.DoCachedRequestAsync(Method.Get, $"https://pd.{Constants.Region}.a.pvp.net/mmr/v1/players/{puuid}/competitiveupdates?queue=competitive", addRiotAuth: true).ConfigureAwait(continueOnCapturedContext: false);
+				RestResponse restResponse = await Login.DoCachedRequestAsync(Method.Get, $"https://pd.{Constants.Region}.a.pvp.net/mmr/v1/players/{puuid}/competitiveupdates?queue=competitive", addRiotAuth: true, bypassCache: true).ConfigureAwait(continueOnCapturedContext: false);
 				if (!restResponse.IsSuccessful)
 				{
 					Constants.Log.Error("GetMatchHistoryAsync request failed: {e}", restResponse.ErrorException);
@@ -799,7 +831,7 @@ public class LiveMatch
 				List<Guid> matchIds = competitiveUpdatesResponse?.Matches?.Where((CompetitiveUpdates m) => m.MatchId != Guid.Empty).Take(3).Select((CompetitiveUpdates m) => m.MatchId).ToList() ?? new List<Guid>();
 				if (matchIds.Count == 0)
 				{
-					RestResponse histResp = await Login.DoCachedRequestAsync(Method.Get, $"https://pd.{Constants.Region}.a.pvp.net/match-history/v1/history/{puuid}?startIndex=0&endIndex=3", addRiotAuth: true).ConfigureAwait(continueOnCapturedContext: false);
+					RestResponse histResp = await Login.DoCachedRequestAsync(Method.Get, $"https://pd.{Constants.Region}.a.pvp.net/match-history/v1/history/{puuid}?startIndex=0&endIndex=3", addRiotAuth: true, bypassCache: true).ConfigureAwait(continueOnCapturedContext: false);
 					if (histResp.IsSuccessful && !string.IsNullOrEmpty(histResp.Content))
 					{
 						MatchHistoryResponse mh = JsonSerializer.Deserialize<MatchHistoryResponse>(histResp.Content, options);
@@ -878,7 +910,7 @@ public class LiveMatch
 		RankData rankData = new RankData();
 		if (puuid != Guid.Empty)
 		{
-			RestResponse restResponse = await Login.DoCachedRequestAsync(Method.Get, $"https://pd.{Constants.Region}.a.pvp.net/mmr/v1/players/{puuid}", addRiotAuth: true).ConfigureAwait(continueOnCapturedContext: false);
+			RestResponse restResponse = await Login.DoCachedRequestAsync(Method.Get, $"https://pd.{Constants.Region}.a.pvp.net/mmr/v1/players/{puuid}", addRiotAuth: true, bypassCache: true).ConfigureAwait(continueOnCapturedContext: false);
 			if (!restResponse.IsSuccessful && restResponse.Content != null)
 			{
 				Constants.Log.Error("GetPlayerHistoryAsync Failed: {e}", restResponse.ErrorException);

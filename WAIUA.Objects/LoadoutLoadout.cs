@@ -6,6 +6,9 @@ namespace WAIUA.Objects;
 
 public class LoadoutLoadout
 {
+	[JsonPropertyName("Subject")]
+	public Guid Subject { get; set; }
+
 	[JsonPropertyName("Sprays")]
 	public Sprays Sprays { get; set; }
 

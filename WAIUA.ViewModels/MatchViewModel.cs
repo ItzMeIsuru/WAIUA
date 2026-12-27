@@ -303,25 +303,21 @@ public class MatchViewModel : ObservableObject
 				}
 				else
 				{
-					LeftPlayerList.Clear();
-					RightPlayerList.Clear();
+					List<Player> newLeft = new List<Player>();
+					List<Player> newRight = new List<Player>();
 					foreach (Player item in list)
 					{
-						string teamId = item.TeamId;
-						if (!(teamId == "Blue"))
+						if (item.TeamId == "Blue")
 						{
-							if (teamId == "Red")
-							{
-								RightPlayerList.Add(item);
-							}
+							newLeft.Add(item);
 						}
-						else
+						else if (item.TeamId == "Red")
 						{
-							LeftPlayerList.Add(item);
+							newRight.Add(item);
 						}
 					}
-					LeftPlayerList = LeftPlayerList.ToList();
-					RightPlayerList = RightPlayerList.ToList();
+					LeftPlayerList = newLeft;
+					RightPlayerList = newRight;
 				}
 				list.Clear();
 				if (newLiveMatch.MatchInfo != null)

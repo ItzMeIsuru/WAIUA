@@ -8,6 +8,5 @@ public class PreMatchLoadoutsResponse
 	public LoadoutLoadout[] Loadouts { get; set; }
 
 	[JsonPropertyName("LoadoutsValid")]
-	[JsonIgnore]
 	public bool LoadoutsValid { get; set; }
 }

@@ -3,7 +3,7 @@
     <i:EventTrigger EventName="Loaded">
       <i:InvokeCommandAction Command="{Binding PassiveLoadCheckCommand}" />
     </i:EventTrigger>
-    <i:EventTrigger EventName="Closing">
+    <i:EventTrigger EventName="Unloaded">
       <i:InvokeCommandAction Command="{Binding StopPassiveLoadAsyncCommand}" />
     </i:EventTrigger>
   </i:Interaction.Triggers>
